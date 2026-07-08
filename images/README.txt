@@ -1,0 +1,1 @@
+Placeholder images are sourced live from picsum.photos via URLs in the HTML — no local files are needed for the demo to render. Replace <img> src attributes here with your own product photography for production use.

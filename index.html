@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN — Objects Worth Keeping</title>
+<meta name="description" content="LUMEN is a premium marketplace for considered audio, wearables, bags, and gear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="bracket">[</span>LUMEN<span class="bracket">]</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Products</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="orders.html">Orders</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search products…" aria-label="Search products">
+      <div class="search-live-results"></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+      <a href="products.html" class="btn-icon" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge-count wish-count">0</span></a>
+      <a href="cart.html" class="btn-icon" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="badge-count cart-count">0</span></a>
+      <a href="orders.html" class="btn-icon" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+      <button class="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav-panel">
+  <div class="mnp-top">
+    <span class="brand">[LUMEN]</span>
+    <button class="mnp-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
+  <a href="orders.html">Orders</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Autumn / Winter 2026 collection</span>
+        <h1>Objects built to <span class="accent-word">outlast</span> the trend cycle.</h1>
+        <p>Considered audio, wearables, bags, and gear — chosen for craft and longevity, not hype. Every piece on LUMEN ships with a two-year warranty.</p>
+        <div class="hero-cta">
+          <a href="products.html" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="products.html?cat=Cameras" class="btn btn-secondary">Explore Products</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="viewfinder">
+          <div class="frame">
+            <img src="https://picsum.photos/seed/lumen-hero-main/800/1000" alt="Featured LUMEN product photography">
+          </div>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="hero-stat-card">
+            <span class="num">4.8<i class="fa-solid fa-star" style="font-size:.9rem"></i></span>
+            <span class="lbl">Average rating across 2,400+ reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC TICKER (signature element) -->
+  <div class="spec-ticker">
+    <div class="spec-track">
+      <span class="spec-item"><i class="fa-solid fa-truck-fast"></i> Free shipping over $150</span>
+      <span class="spec-item"><i class="fa-solid fa-rotate-left"></i> 30-day easy returns</span>
+      <span class="spec-item"><i class="fa-solid fa-shield-halved"></i> 2-year warranty on every item</span>
+      <span class="spec-item"><i class="fa-solid fa-lock"></i> Secure checkout, encrypted end-to-end</span>
+      <span class="spec-item"><i class="fa-solid fa-headset"></i> 24/7 human support</span>
+      <span class="spec-item"><i class="fa-solid fa-truck-fast"></i> Free shipping over $150</span>
+      <span class="spec-item"><i class="fa-solid fa-rotate-left"></i> 30-day easy returns</span>
+      <span class="spec-item"><i class="fa-solid fa-shield-halved"></i> 2-year warranty on every item</span>
+      <span class="spec-item"><i class="fa-solid fa-lock"></i> Secure checkout, encrypted end-to-end</span>
+      <span class="spec-item"><i class="fa-solid fa-headset"></i> 24/7 human support</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Browse</span>
+        <h2>Shop by category</h2>
+      </div>
+      <div class="cat-grid" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Curated</span>
+        <h2>Featured products</h2>
+      </div>
+      <div class="product-grid" id="featuredProducts"></div>
+    </div>
+  </section>
+
+  <!-- FLASH SALE -->
+  <section class="section">
+    <div class="container">
+      <div class="flash-head">
+        <div>
+          <span class="eyebrow">Ends soon</span>
+          <h2 style="margin-bottom:0">Flash sale</h2>
+        </div>
+        <div class="countdown">
+          <div class="cd-box"><span class="n cd-h">26</span><span class="l">Hours</span></div>
+          <div class="cd-box"><span class="n cd-m">00</span><span class="l">Mins</span></div>
+          <div class="cd-box"><span class="n cd-s">00</span><span class="l">Secs</span></div>
+        </div>
+      </div>
+      <div class="product-grid mt-2" id="flashSaleProducts"></div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="promo-banner">
+        <div>
+          <h3>Trade in your old tech, save up to $200</h3>
+          <p>Bring any working headphones, watch, or laptop and get instant credit toward a LUMEN upgrade.</p>
+        </div>
+        <a href="contact.html" class="btn btn-secondary">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Most loved</span>
+        <h2>Best sellers</h2>
+      </div>
+      <div class="product-grid" id="bestSellers"></div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Just landed</span>
+        <h2>New arrivals</h2>
+      </div>
+      <div class="product-grid" id="newArrivals"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Why LUMEN</span>
+        <h2>Details most stores skip</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div><h4>Fast, tracked delivery</h4><p>Most orders arrive within 2–4 business days, tracked door to door.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-lock"></i></div><h4>Secure payments</h4><p>PCI-compliant checkout with end-to-end encryption on every order.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div><h4>Easy 30-day returns</h4><p>Not the right fit? Send it back for a full refund, no questions asked.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-headset"></i></div><h4>Real human support</h4><p>Live chat and phone support staffed around the clock, every day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Reviews</span>
+        <h2>What customers say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"The Aether headphones are the first pair I haven't wanted to upgrade after a year. Build quality is genuinely excellent."</p>
+          <div class="testi-user"><img src="https://picsum.photos/seed/lumen-user1/100/100" alt="Priya Nair"><div><div class="n">Priya Nair</div><div class="r">Verified buyer</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Checkout was painless and my order arrived a day early. The packaging alone felt premium."</p>
+          <div class="testi-user"><img src="https://picsum.photos/seed/lumen-user2/100/100" alt="Marcus Webb"><div><div class="n">Marcus Webb</div><div class="r">Verified buyer</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★☆</div>
+          <p>"Great customer support helped me size the boots correctly before I even ordered. Will shop here again."</p>
+          <div class="testi-user"><img src="https://picsum.photos/seed/lumen-user3/100/100" alt="Sara Ibáñez"><div><div class="n">Sara Ibáñez</div><div class="r">Verified buyer</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="newsletter">
+        <span class="eyebrow" style="justify-content:center">Stay in the loop</span>
+        <h2>Get 10% off your first order</h2>
+        <p>Join the list for early access to drops and restocks. No spam, unsubscribe anytime.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="brand" style="margin-bottom:1rem;display:inline-flex">[LUMEN]</a>
+        <p>Considered objects for daily use — audio, wearables, bags, and more, chosen for craft over hype.</p>
+        <div class="footer-social">
+          <a href="#" class="btn-icon btn-sm" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="btn-icon btn-sm" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="btn-icon btn-sm" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="btn-icon btn-sm" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Categories</h5><ul>
+        <li><a href="products.html?cat=Headphones">Headphones</a></li>
+        <li><a href="products.html?cat=Smartwatches">Smartwatches</a></li>
+        <li><a href="products.html?cat=Shoes">Shoes</a></li>
+        <li><a href="products.html?cat=Laptops">Laptops</a></li>
+        <li><a href="products.html?cat=Cameras">Cameras</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Support</h5><ul>
+        <li><a href="contact.html">Contact Us</a></li><li><a href="orders.html">Track Order</a></li>
+        <li><a href="contact.html#faq">FAQs</a></li><li><a href="services.html">Shipping Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Legal</h5><ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Refund Policy</a></li><li><a href="#">Shipping Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LUMEN. All rights reserved.</span>
+      <span>Crafted with care for people who notice details.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="modal-overlay" id="quickViewModal"><div class="modal-box"></div></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/search.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

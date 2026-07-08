@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — LUMEN</title>
+<meta name="description" content="Browse the full LUMEN catalog of premium audio, wearables, bags, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="bracket">[</span>LUMEN<span class="bracket">]</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="orders.html">Orders</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search products…" aria-label="Search products">
+      <div class="search-live-results"></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+      <a href="products.html" class="btn-icon" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge-count wish-count">0</span></a>
+      <a href="cart.html" class="btn-icon" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="badge-count cart-count">0</span></a>
+      <a href="orders.html" class="btn-icon" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+      <button class="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav-panel">
+  <div class="mnp-top">
+    <span class="brand">[LUMEN]</span>
+    <button class="mnp-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
+  <a href="orders.html">Orders</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Products</span></div>
+    <h1>All Products</h1>
+    <p style="margin:0;max-width:560px">Browse the full LUMEN catalog — filter by category, brand, price, or rating to find exactly what you need.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="max-width:420px;margin-bottom:1.6rem;position:relative">
+      <div class="header-search" style="max-width:none">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="productSearchInput" placeholder="Search this catalog…" aria-label="Search products">
+      </div>
+    </div>
+
+    <div class="products-layout">
+      <aside class="filters-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+          <h5 style="margin:0;font-size:.9rem">Filters</h5>
+          <button class="btn btn-sm btn-ghost" id="clearFiltersBtn">Clear all</button>
+        </div>
+        <div class="filter-group">
+          <h5>Category</h5>
+          <div id="catFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h5>Brand</h5>
+          <div id="brandFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h5>Price up to <span id="priceRangeVal">$2,000.00</span></h5>
+          <input type="range" min="20" max="2000" value="2000" step="10" class="price-range" id="priceRange">
+        </div>
+        <div class="filter-group">
+          <h5>Rating</h5>
+          <label class="filter-chip"><input type="checkbox" class="rating-check" value="4.5"> 4.5 &amp; up</label>
+          <label class="filter-chip"><input type="checkbox" class="rating-check" value="4"> 4.0 &amp; up</label>
+          <label class="filter-chip"><input type="checkbox" class="rating-check" value="3"> 3.0 &amp; up</label>
+        </div>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <span class="results-count" id="resultsCount">Loading products…</span>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="newest">Newest</option>
+            <option value="popular">Most Popular</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productsGrid"></div>
+        <div class="text-center mt-2">
+          <button class="btn btn-secondary" id="loadMoreBtn">Load More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="brand" style="margin-bottom:1rem;display:inline-flex">[LUMEN]</a>
+        <p>Considered objects for daily use — audio, wearables, bags, and more, chosen for craft over hype.</p>
+        <div class="footer-social">
+          <a href="#" class="btn-icon btn-sm" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="btn-icon btn-sm" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="btn-icon btn-sm" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="btn-icon btn-sm" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Quick Links</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Categories</h5><ul>
+        <li><a href="products.html?cat=Headphones">Headphones</a></li>
+        <li><a href="products.html?cat=Smartwatches">Smartwatches</a></li>
+        <li><a href="products.html?cat=Shoes">Shoes</a></li>
+        <li><a href="products.html?cat=Laptops">Laptops</a></li>
+        <li><a href="products.html?cat=Cameras">Cameras</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Support</h5><ul>
+        <li><a href="contact.html">Contact Us</a></li><li><a href="orders.html">Track Order</a></li>
+        <li><a href="contact.html#faq">FAQs</a></li><li><a href="services.html">Shipping Info</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Legal</h5><ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Refund Policy</a></li><li><a href="#">Shipping Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LUMEN. All rights reserved.</span>
+      <span>Crafted with care for people who notice details.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="modal-overlay" id="quickViewModal"><div class="modal-box"></div></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/search.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
